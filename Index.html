@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Serpentaiter — Practical AI for the Non-Technical & Logical AI</title>
+<meta name="description" content="Practical AI for the Non-Technical by Virtual Moyda. Explore the Blackboard + Folder-First hybrid architecture, FRM-001 dual-view schema, and Qwen3 sampling policy." />
+<meta name="author" content="Virtual Moyda" />
+
+<!-- Open Graph / Social -->
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://serpentaiter.com/" />
+<meta property="og:title" content="Serpentaiter — Practical AI for the Non-Technical & Logical AI" />
+<meta property="og:description" content="A grounded, local-first AI reasoning architecture: Blackboard + Folder-First hybrid, FRM-001 dual-view schema, and Qwen3 sampling policy." />
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Serpentaiter — Practical AI for the Non-Technical" />
+<meta name="twitter:description" content="Practical AI guides and Logical AI architecture documentation." />
+
+<style>
+:root {
+  /* Cyber Green & Black Theme */
+  --bg-void: #050706;
+  --bg-base: #080c0a;
+  --bg-surface: #0c1410;
+  --bg-surface-elevated: #111d17;
+  --bg-code: #040705;
+
+  --border-subtle: #183024;
+  --border-strong: #00ff6655;
+
+  --text-primary: #e6fff0;
+  --text-secondary: #9ec4ae;
+  --text-muted: #5f8771;
+
+  --accent-green: #00ff66;
+  --accent-green-bright: #33ff85;
+  --accent-green-dim: #00b84a;
+  --accent-glow: rgba(0, 255, 102, 0.18);
+  --accent-glow-strong: rgba(0, 255, 102, 0.32);
+
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+
+  --radius-sm: 6px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --max-width: 1120px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-void);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  line-height: 1.6;
+}
+
+body {
+  margin: 0;
+  background:
+    radial-gradient(circle at 20% 0%, rgba(0, 255, 102, 0.08), transparent 40%),
+    radial-gradient(circle at 85% 20%, rgba(0, 204, 82, 0.06), transparent 35%),
+    var(--bg-void);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: var(--accent-green);
+  text-decoration: none;
+  transition: color 0.2s ease, text-shadow 0.2s ease;
+}
+
+a:hover, a:focus {
+  color: var(--accent-green-bright);
+  text-shadow: 0 0 8px var(--accent-glow-strong);
+}
+
+.container {
+  width: 100%;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+/* Header / Nav */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(5, 7, 6, 0.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 68px;
+  gap: 1rem;
+}
+
+.brand {
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: 0.04em;
+  color: var(--text-primary);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.brand-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--accent-green);
+  box-shadow: 0 0 10px var(--accent-green);
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  margin: 0;
+  padding: 0;
+  font-size: 0.92rem;
+}
+
+nav a {
+  color: var(--text-secondary);
+}
+
+nav a:hover {
+  color: var(--accent-green);
+}
+
+/* Hero */
+.hero {
+  padding: 5rem 0 4rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.eyebrow {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-green);
+  background: var(--accent-glow);
+  border: 1px solid var(--border-strong);
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  margin-bottom: 1.25rem;
+}
+
+.hero h1 {
+  font-size: clamp(2.1rem, 5vw, 3.6rem);
+  line-height: 1.1;
+  margin: 0 0 1.25rem;
+  letter-spacing: -0.02em;
+}
+
+.hero h1 span {
+  color: var(--accent-green);
+  text-shadow: 0 0 18px var(--accent-glow-strong);
+}
+
+.hero p {
+  max-width: 680px;
+  font-size: 1.12rem;
+  color: var(--text-secondary);
+  margin: 0 0 2rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.78rem 1.4rem;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background: var(--accent-green);
+  color: #030a06;
+  border: 1px solid var(--accent-green);
+  box-shadow: 0 0 18px var(--accent-glow);
+}
+
+.btn-primary:hover {
+  background: var(--accent-green-bright);
+  color: #030a06;
+  box-shadow: 0 0 26px var(--accent-glow-strong);
+  text-shadow: none;
+}
+
+.btn-secondary {
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  border: 1px solid var(--border-subtle);
+}
+
+.btn-secondary:hover {
+  border-color: var(--accent-green);
+  color: var(--accent-green);
+  background: var(--bg-surface-elevated);
+}
+
+/* Sections */
+section {
+  padding: 4.25rem 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.section-header {
+  margin-bottom: 2.25rem;
+}
+
+.section-header h2 {
+  font-size: clamp(1.6rem, 3vw, 2.25rem);
+  margin: 0.25rem 0 0.6rem;
+  letter-spacing: -0.015em;
+}
+
+.section-header p {
+  color: var(--text-secondary);
+  max-width: 720px;
+  margin: 0;
+}
+
+/* Cards & Grids */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.25rem;
+}
+
+.card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.card:hover {
+  border-color: var(--border-strong);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45), 0 0 18px var(--accent-glow);
+}
+
+.card-tag {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent-green);
+  margin-bottom: 0.6rem;
+  display: block;
+}
+
+.card h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.18rem;
+}
+
+.card p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+}
+
+/* Featured Book */
+.book-panel {
+  display: grid;
+  grid-template-columns: 1.3fr 0.9fr;
+  gap: 2rem;
+  align-items: center;
+  background: linear-gradient(135deg, var(--bg-surface), var(--bg-surface-elevated));
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  box-shadow: 0 0 36px var(--accent-glow);
+}
+
+.book-meta {
+  list-style: none;
+  padding: 0;
+  margin: 1.25rem 0 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.book-meta li {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-primary);
+  background: var(--bg-code);
+  border: 1px solid var(--border-subtle);
+  padding: 0.35rem 0.7rem;
+  border-radius: var(--radius-sm);
+}
+
+.book-cover-placeholder {
+  background: var(--bg-code);
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-md);
+  min-height: 260px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 1.5rem;
+  font-family: var(--font-mono);
+  color: var(--text-secondary);
+}
+
+.book-cover-placeholder strong {
+  color: var(--accent-green);
+  font-size: 1.05rem;
+  margin-bottom: 0.4rem;
+}
+
+/* Code / Schema block */
+pre {
+  background: var(--bg-code);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 1.1rem 1.25rem;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 0.86rem;
+  color: var(--accent-green-bright);
+  margin: 1.25rem 0 0;
+}
+
+/* Footer */
+footer {
+  padding: 2.5rem 0 3.5rem;
+  color: var(--text-muted);
+  font-size: 0.9rem;
+}
+
+.footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+@media (max-width: 780px) {
+  .book-panel {
+    grid-template-columns: 1fr;
+  }
+  .hero {
+    padding: 3.5rem 0 3rem;
+  }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="container nav">
+    <a class="brand" href="#top">
+      <span class="brand-dot" aria-hidden="true"></span>
+      serpentaiter.com
+    </a>
+    <nav aria-label="Primary navigation">
+      <ul>
+        <li><a href="#book">Featured Book</a></li>
+        <li><a href="#architecture">Logical AI</a></li>
+        <li><a href="#docs">Documentation</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <span class="eyebrow">Practical AI for the Non-Technical</span>
+      <h1>Grounded AI workflows.<br /><span>Logical AI</span> architecture.</h1>
+      <p>
+        Clear, repeatable patterns for using modern AI without needing an engineering degree—paired with
+        documentation for a local-first reasoning system built on the Blackboard + Folder-First hybrid,
+        FRM-001 dual-view schema, and Qwen3 sampling policy.
+      </p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#architecture">Explore Logical AI</a>
+        <a class="btn btn-secondary" href="#book">Read About the Book</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Book -->
+  <section id="book">
+    <div class="container">
+      <div class="book-panel">
+        <div>
+          <span class="card-tag">Featured Book</span>
+          <h2>Practical AI for the Non-Technical</h2>
+          <p>
+            A plain-language field guide to integrating AI into everyday thinking, research, writing,
+            and project organization—focused on clarity, verification, and keeping you in control.
+          </p>
+          <ul class="book-meta">
+            <li>Plain-Language Playbook</li>
+            <li>Real-World Workflows</li>
+            <li>Local-First Mindset</li>
+          </ul>
+          <a class="btn btn-primary" href="#contact">Request Updates</a>
+        </div>
+        <div class="book-cover-placeholder" aria-label="Book cover placeholder">
+          <strong>[Book Cover Placeholder]</strong>
+          <span>Replace with cover image asset</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Logical AI Architecture -->
+  <section id="architecture">
+    <div class="container">
+      <div class="section-header">
+        <span class="card-tag">System Overview</span>
+        <h2>Logical AI Architecture</h2>
+        <p>
+          Three core pillars that keep local reasoning transparent, auditable, and easy to navigate.
+        </p>
+      </div>
+
+      <div class="grid">
+        <article class="card">
+          <span class="card-tag">01 / Architecture</span>
+          <h3>Blackboard + Folder-First Hybrid</h3>
+          <p>
+            Combines a shared Blackboard workspace for active reasoning states with a Folder-First
+            directory layout so every artifact remains human-readable and version-friendly.
+          </p>
+        </article>
+
+        <article class="card">
+          <span class="card-tag">02 / Data Schema</span>
+          <h3>FRM-001 Dual-View Schema</h3>
+          <p>
+            Separates structured machine-readable records from concise human-facing summaries,
+            allowing fast inspection without losing underlying fidelity.
+          </p>
+        </article>
+
+        <article class="card">
+          <span class="card-tag">03 / Inference Policy</span>
+          <h3>Qwen3 Sampling Policy</h3>
+          <p>
+            Tuned decoding parameters for local Qwen3 runs, balancing deterministic logical
+            consistency with controlled exploration across multi-step tasks.
+          </p>
+        </article>
+      </div>
+
+      <pre><code>/* Sample Theme Tokens — Cyber Green & Black */
+:root {
+  --bg-void: #050706;
+  --bg-surface: #0c1410;
+  --text-primary: #e6fff0;
+  --accent-green: #00ff66;
+}</code></pre>
+    </div>
+  </section>
+
+  <!-- Companion Documentation Placeholders -->
+  <section id="docs">
+    <div class="container">
+      <div class="section-header">
+        <span class="card-tag">Companion Docs</span>
+        <h2>Documentation Placeholders</h2>
+        <p>
+          Clean slots ready to link your markdown guides, schemas, and reference configs.
+        </p>
+      </div>
+
+      <div class="grid">
+        <article class="card">
+          <span class="card-tag">Placeholder / Guide</span>
+          <h3>Getting Started</h3>
+          <p>Setup steps for initializing the Folder-First workspace and Blackboard state directory.</p>
+        </article>
+
+        <article class="card">
+          <span class="card-tag">Placeholder / Spec</span>
+          <h3>FRM-001 Reference</h3>
+          <p>Field definitions, dual-view rendering rules, and validation checklist for FRM-001 records.</p>
+        </article>
+
+        <article class="card">
+          <span class="card-tag">Placeholder / Policy</span>
+          <h3>Qwen3 Config Profiles</h3>
+          <p>Documented temperature, top-p, and context presets for local reasoning workloads.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact -->
+  <section id="contact">
+    <div class="container">
+      <div class="section-header">
+        <span class="card-tag">Get in Touch</span>
+        <h2>Contact</h2>
+        <p>
+          Questions about <em>Practical AI for the Non-Technical</em> or the
